@@ -1,0 +1,16 @@
+{{- /* The mark beside the name in the header: the site's `params.logo`, or a
+       section's `logo` front matter. An SVG from the site's static folder is
+       inlined, so a mark drawn in currentColor takes the header's ink
+       (--on-accent) and stays visible on a header of its own colour; anything
+       else falls back to an <img>. The file's own <style> and <title> are dropped:
+       its colours are the page's to set here, and an inlined <style> would leak
+       into the page and its text into a heading's accessible name. Decorative either way: the name beside it
+       says the same thing. Renders nothing when unset. */ -}}
+{{- with . -}}
+  {{- $file := path.Join "static" . -}}
+  {{- if and (strings.HasSuffix . ".svg") (fileExists $file) -}}
+    {{- os.ReadFile $file | replaceRE `<svg\b` `<svg class="logo-icon" aria-hidden="true" focusable="false"` | replaceRE ` role="img"| aria-label="[^"]*"` "" | replaceRE `(?s)<style>.*?</style>|<title>.*?</title>` "" | safeHTML -}}
+  {{- else -}}
+    <img class="logo-icon" src="{{ . | relURL }}" alt="" width="28" height="28">
+  {{- end -}}
+{{- end -}}

@@ -133,11 +133,19 @@
 <meta name="twitter:image" content="{{ . }}">
 {{- end }}
 
-{{- /* Icons, declared by the site so the theme ships none of its own. */}}
-{{- range $site.Params.icons }}
+{{- /* Icons, declared by the site so the theme ships none of its own. A
+       section may declare its own `icons` and `appleTouchIcon` in its front
+       matter, and every page it owns uses them instead. */}}
+{{- $icons := $site.Params.icons }}
+{{- $touch := $site.Params.appleTouchIcon }}
+{{- with partial "func/owning-section.html" . }}
+  {{- with .Params.icons }}{{ $icons = . }}{{ end }}
+  {{- with .Params.appleTouchIcon }}{{ $touch = . }}{{ end }}
+{{- end }}
+{{- range $icons }}
 <link rel="icon" href="{{ .href | absURL }}"{{ with .type }} {{ printf "type=%q" . | safeHTMLAttr }}{{ end }}{{ with .sizes }} sizes="{{ . }}"{{ end }}>
 {{- end }}
-{{- with $site.Params.appleTouchIcon }}
+{{- with $touch }}
 <link rel="apple-touch-icon" href="{{ . | absURL }}">
 {{- end }}
 

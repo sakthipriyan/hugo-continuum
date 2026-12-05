@@ -78,9 +78,14 @@
         {{ $style := partial "func/accent-style.html" (dict "section" $section "full" true) }}
         <div class="section-card"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
             <h2>
+                {{- /* The section's mark when it has one, else its emoji. */}}
+                {{- with $section.Params.logo }}
+                {{ partial "logo-icon.html" . }}
+                {{- else }}
                 {{ $emoji := "📊" }}
                 {{ if $section.Params.emoji }}{{ $emoji = $section.Params.emoji }}{{ end }}
-                <span aria-hidden="true">{{ $emoji }}</span> {{ $section.Title }}
+                <span aria-hidden="true">{{ $emoji }}</span>
+                {{- end }} {{ $section.Title }}
             </h2>
             <p>{{ $section.Params.description | default $section.Summary | default "Explore this section" }}</p>
 

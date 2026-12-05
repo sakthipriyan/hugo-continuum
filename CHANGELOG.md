@@ -14,6 +14,28 @@ is the record.
 
 ## [Unreleased]
 
+### Added
+
+- Header mark: `params.logo` puts an icon beside the site name on the site
+  header, and a section's `logo` front matter replaces it on that section's
+  header (falling back to `params.logo`). One mark per header. An SVG from the
+  site's `static/` is inlined and drawn in `--on-accent`, so it follows the
+  header's colour and the light/dark theme; other formats render as `<img>`.
+  On a phone, a section header with a mark drops the site name and the bar,
+  leaving the mark and the section name. Unset, the header stays text-only.
+- A section's `logo` also marks its pill in the site header and replaces its
+  emoji on its home-page card, drawn in the pill's ink and the section's ink.
+- Section favicons: a section's `icons` and `appleTouchIcon` front matter,
+  shaped like `params.icons` and `params.appleTouchIcon`, replace the site's
+  on every page the section owns.
+
+### Changed
+
+- Slidetake 0.6.0: a deck's `logo:` can be a map, `light` and `dark` images
+  that follow the theme and named `variants`; a slide picks one with
+  `<!-- logo: name -->`, names an image of its own, or hides the logo with
+  `<!-- logo: none -->`. A single image still works.
+
 ## [0.27.7] - 2026-11-15
 
 ### Changed
