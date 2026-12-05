@@ -1771,6 +1771,71 @@ main {
     flex-shrink: 0;
 }
 
+/* Header mark: the site's `params.logo` on the site header, a section's
+   `logo` (else the site's) on a section header. An inlined SVG mark is drawn
+   in the header's ink, whatever colours the file itself carries, so a gold
+   mark stays visible on the gold header and a blue one on blue. */
+a.logo,
+.logo .name-link,
+.logo .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+a.logo { gap: 0.45em; }
+.logo .logo-mark { margin-right: 0.45em; flex: none; }
+
+.logo-icon {
+    width: 1.6em;
+    height: 1.6em;
+    flex: none;
+    color: var(--on-accent);
+}
+
+.logo-icon * {
+    color: inherit !important;
+}
+
+/* The same marks on the section pills and the section cards of the home page:
+   on a pill in the pill's ink, on a card in the section's ink. */
+.nav-links .section-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.section-link-pill .logo-icon {
+    width: 1.35em;
+    height: 1.35em;
+}
+
+.section-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.section-card h2 .logo-icon {
+    width: 1.15em;
+    height: 1.15em;
+    color: var(--accent-ink);
+}
+
+.logo-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* On a phone, a section header with a mark drops the site name and the bar:
+   the mark and the section name are enough, and neither gets truncated. */
+@media (max-width: 600px) {
+    .logo:has(.logo-mark) .site-name,
+    .logo:has(.logo-mark) .separator {
+        display: none;
+    }
+}
+
 /* Make logo container flexible */
 .logo {
     display: flex;

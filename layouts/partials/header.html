@@ -3,10 +3,17 @@
     <nav class="main-nav">
         {{- if $section }}
             {{- /* Section header: site name, then the owning section. */}}
+            {{- /* One mark per header: the section's own, else the site's. It
+                   links to the section, as the section name does, so it is
+                   hidden from the tab order and from screen readers. */}}
             <div class="logo">
-                <a href="{{ "/" | absURL }}" class="name-link">{{ .Site.Title }}</a>
+                {{- with $section.Params.logo | default site.Params.logo }}
+                <a href="{{ $section.RelPermalink }}" class="logo-mark" tabindex="-1" aria-hidden="true">
+                    {{- partial "logo-icon.html" . -}}</a>
+                {{- end }}
+                <a href="{{ "/" | absURL }}" class="name-link site-name"><span class="logo-text">{{ .Site.Title }}</span></a>
                 <span class="separator"> | </span>
-                <a href="{{ $section.RelPermalink }}" class="name-link">{{ $section.Title }}</a>
+                <a href="{{ $section.RelPermalink }}" class="name-link"><span class="logo-text">{{ $section.Title }}</span></a>
             </div>
 
             <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
@@ -50,7 +57,9 @@
         {{- else }}
             {{- /* Site header: one pill per top-level section, each carrying its
                    own accent tokens so the pills stay section-agnostic in CSS. */}}
-            <a href="{{ "/" | absURL }}" class="logo">{{ .Site.Title }}</a>
+            <a href="{{ "/" | absURL }}" class="logo">
+                {{- partial "logo-icon.html" site.Params.logo -}}
+                <span class="logo-text">{{ .Site.Title }}</span></a>
 
             <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
                 <span class="hamburger-line"></span>
@@ -63,7 +72,8 @@
                 {{- $s := . }}
                 {{- $style := partial "func/accent-style.html" (dict "section" $s "full" true) }}
                 <li><a href="{{ $s.RelPermalink }}" class="section-link-pill"
-                    {{- with $style }} style="{{ . | safeCSS }}"{{ end }}>{{ $s.Title }}</a></li>
+                    {{- with $style }} style="{{ . | safeCSS }}"{{ end }}>
+                    {{- partial "logo-icon.html" $s.Params.logo }}{{ $s.Title }}</a></li>
                 {{- end }}
             </ul>
 
