@@ -14,6 +14,8 @@ is the record.
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-05
+
 ### Added
 
 - Header mark: `params.logo` puts an icon beside the site name on the site
