@@ -41,6 +41,19 @@
     {{- partial "subscribe-init.html" . }}
     {{- /* sets html.dark from the reader's choice; Slidetake follows the same continuum-theme key */ -}}
     {{- partial "theme-init.html" . }}
+    {{- /* the mark at the head of the trail, as the site's header shows it: the section's `logo`, else the
+           site's, before the site's name. Slidetake writes the trail as plain text, so the mark is the logo
+           used as a mask over the link's own colour: it takes the header's ink in either mode, as the
+           inlined mark does on the site's pages. */ -}}
+    {{- $logo := .Site.Params.logo -}}
+    {{- with .FirstSection }}{{ with .Params.logo }}{{ $logo = . }}{{ end }}{{ end -}}
+    {{- with $logo }}
+    {{- $home := "/" | relURL }}
+    <style>
+        html.embed .brand .trail a[href="{{ $home }}"]{display:inline-flex;align-items:center;gap:.4em;}
+        html.embed .brand .trail a[href="{{ $home }}"]::before{content:"";flex:none;width:1.35em;height:1.35em;background-color:currentColor;-webkit-mask:url({{ . | relURL }}) center/contain no-repeat;mask:url({{ . | relURL }}) center/contain no-repeat;}
+    </style>
+    {{- end }}
 </head>
 
 <body>
