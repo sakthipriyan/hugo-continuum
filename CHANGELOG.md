@@ -14,6 +14,13 @@ is the record.
 
 ## [Unreleased]
 
+### Added
+
+- Slidetake decks show a mark at the head of the header trail, before the site
+  name, as the site's own header does: the section's `logo`, else the site's
+  `params.logo`. The logo is used as a mask over the link's colour, so it takes
+  the header's ink in light and dark.
+
 ## [0.28.0] - 2026-12-05
 
 ### Added
