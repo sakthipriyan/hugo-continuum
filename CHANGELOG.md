@@ -14,6 +14,8 @@ is the record.
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-06
+
 ### Added
 
 - Slidetake decks show a mark at the head of the header trail, before the site
