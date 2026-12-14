@@ -14,6 +14,15 @@ is the record.
 
 ## [Unreleased]
 
+## [0.28.2] - 2026-12-14
+
+### Fixed
+
+- Slidetake 0.6.1: leaving a slide with the camera behind it for a slide with
+  the camera in its corner, the card no longer ends up under the camera.
+- Slidetake 0.6.2: recording in Chrome, the slides fill the screen once the tab
+  is shared, without Chrome's grey at the sides or black strips above and below.
+
 ## [0.28.1] - 2026-12-06
 
 ### Added
