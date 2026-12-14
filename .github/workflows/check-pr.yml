@@ -12,10 +12,12 @@ permissions:
   contents: read
 
 jobs:
-  # The theme on its own terms: does exampleSite still build, and does it build
-  # on the version theme.yaml claims as min_version as well as on current Hugo?
-  # Both run in one job so there is a single check to require, and because the
-  # build itself takes milliseconds -- installing Hugo is the whole cost.
+  # The theme on its own terms: does exampleSite still build on the Hugo the
+  # theme is used with? Every Hugo here is pinned to the same version -- the one
+  # theme.yaml claims as min_version, which the Consumer job and the site's own
+  # workflows use too -- so a new Hugo release can't fail a pull request that
+  # didn't change anything. Moving to a newer Hugo is its own change: bump it in
+  # all of them, and min_version, together.
   theme:
     name: Theme
     # ubuntu-24.04-arm: free for public repos; bump to ubuntu-26.04-arm when 24.04 is retired.
@@ -37,15 +39,6 @@ jobs:
           extended: true
 
       - name: Build exampleSite on the minimum
-        run: hugo --source exampleSite --themesDir ../.. --minify --panicOnWarning
-
-      - name: Setup Hugo (latest)
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: latest
-          extended: true
-
-      - name: Build exampleSite on latest
         run: hugo --source exampleSite --themesDir ../.. --minify --panicOnWarning
 
   # exampleSite has two sections. sakthipriyan.com has books, slides, videos,
