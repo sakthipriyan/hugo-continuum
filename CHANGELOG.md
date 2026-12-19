@@ -14,6 +14,13 @@ is the record.
 
 ## [Unreleased]
 
+## [0.28.3] - 2026-12-19
+
+### Changed
+
+- Slidetake 0.6.3: a table after `<!-- steps -->` reveals one row per press,
+  its header shown from the start, instead of appearing whole in one press.
+
 ## [0.28.2] - 2026-12-14
 
 ### Fixed
