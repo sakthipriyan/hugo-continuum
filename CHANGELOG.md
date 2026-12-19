@@ -14,6 +14,14 @@ is the record.
 
 ## [Unreleased]
 
+## [0.29.2] - 2026-12-20
+
+### Fixed
+
+- Slidetake 0.7.2: an inline logo (`logo_position: inline`) is the same size
+  on screen as the corner logo, on every slide and at any window size, so it
+  no longer changes size between inline and `<!-- logo: corner -->` slides.
+
 ## [0.29.1] - 2026-12-20
 
 ### Fixed
