@@ -14,6 +14,15 @@ is the record.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-20
+
+### Added
+
+- Slidetake 0.7.0: a deck's logo can sit inside each card, top right in its
+  header, with `logo_position: inline` in the front matter or
+  `<!-- logo: inline -->` on a slide. The card keeps its full size, and
+  `<!-- logo: url, corner -->` keeps a slide's logo in the corner.
+
 ## [0.28.3] - 2026-12-19
 
 ### Changed
