@@ -14,6 +14,14 @@ is the record.
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-12-20
+
+### Fixed
+
+- Slidetake 0.7.1: an inline logo (`logo_position: inline`) keeps one size on
+  screen, the size it has on a full chart slide, instead of growing on short
+  slides the camera zooms in on.
+
 ## [0.29.0] - 2026-12-20
 
 ### Added
